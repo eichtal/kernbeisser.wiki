@@ -6,7 +6,7 @@ Kornkraft (KK) stellt monatlich(?) eine Preisliste als Textdatei bereit (z.B. KK
 
 Die KK-Preisliste liegt im Zeichensatz Westeuropa DOS/OS2-850/International vor und ist im Format CSV angelegt. Als Trenner zwischen den einzelnen Spalten innerhalb einer Zeile dient ein Semikolon.
 
-Die Bedeutung der einzelnen Spalten, vermutlich wie folgt:
+Die Bedeutung der einzelnen Spalten ist vermutlich wie folgt:
 
     Spalte:   Bedeutung:
     1         Kornkraft-Artikelnr.
@@ -28,6 +28,9 @@ Beispieleinträge aus der KK-Preisliste:
     50226;A;20151102;;4015533022289;;Bio Zisch Mate;;;;VOE;;D;C%;;233;1200;11;50;;1;12 x 0,33 l;12;0,33 l;1;N;99926;99910;;8,93;;;;2;;0,99;;0,6;J;;;;;;;;;;;;;;;;;;;;;;T;;;;;l;3,03
     61390;A;20160219;;4019886000239;;Handspülmittel Lemon;;;;SOD;;D;WP;;9999;1500;12;61;;1;6 x 0,5 l;6;0,5 l;1;N;;;;3,5;;;;2;;2,39;;1,4;J;;;;;;;;;;;;;;;;;;;;;;W;;;;;l;2
     600804;A;20150504;;4021457613571;;basis Feuchtigkeitscreme;;;;LAV;;D;NK;;291;1400;12;60;;1;1 x 50 ml;1;50 ml;1;N;;;;0,071;;;;2;;7,99;;4,41;N;;;;;;;;;;;;;;;;;;;;;;W;;;;;100 ml;2
+
+Die alte Ladensoftware importiert nur die Spalten 1 Kornkraft-Artikelnr., 5 Barcode, 7 Artikelname, 11 Erzeuger, 22 Gebindestring, 23 Gebindegröße, 24 Packungsmenge, 27 Einzelpfand-Verweis, 27(?) Kistenpfand-Verweis, 34 Mehrwertsteuer, 
+38 Netto-Einzelpreis
 
 ## Import in LibreOffice Calc
 
