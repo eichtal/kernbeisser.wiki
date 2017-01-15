@@ -43,3 +43,6 @@ Die CSV-Datei kann in LibreOffice importiert und bearbeitet werden. Dazu über "
 * Ab Zeile: 2
 * Trennoptionen: getrennt, nur "Semikolon" auswählen
 
+## Import in WooCommerce
+
+mittels Plugin, die KK-Preisliste muss ggf. mittels eines kleinen Skripts umformatiert und mit Zusatzinfos angereichert werden, bevor es in WooCommerce importiert werden kann
