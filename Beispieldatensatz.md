@@ -1,0 +1,1 @@
+Für Testzwecke steht ein eigener Datensatz auf Basis der [[KK-Preisliste]] bereit. Derzeit umfasst er nur einige wenige Produkte. Die Formatierung richtet sich auf das Plugin [[WooCommerce CSV Import]]. Die Produktabbildungen müssen vorab in die Medienbibliothek von Wordpress importiert werden. Der Name entspricht den Barcodes der Produkte.
