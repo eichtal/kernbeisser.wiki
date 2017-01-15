@@ -7,4 +7,4 @@
 
 ## Wordpress
 
-siehe [[Wordpress]
+siehe [[Wordpress]]
