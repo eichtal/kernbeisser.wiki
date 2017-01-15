@@ -31,5 +31,8 @@ Beispieleinträge aus der KK-Preisliste:
 
 ## Import in LibreOffice Calc
 
-Die CSV-Datei kann in LibreOffice importiert und bearbeitet werden.
+Die CSV-Datei kann in LibreOffice importiert und bearbeitet werden. Dazu über "Datei > Öffnen…" die CSV-Datei auswählen. Bei den folgenden Einstellungen folgendes auswählen:
+* Zeichensatz: Westeuropa (DOS/OS2-850/International)
+* Ab Zeile: 2
+* Trennoptionen: getrennt, nur "Komma" auswählen
 
