@@ -2,7 +2,7 @@
 
 ## Eigenschaften und Struktur der KK-Preisliste
 
-Kornkraft (KK) stellt regelmäßig eine Preisliste als Textdatei bereit, die in die Ladensoftware importiert werden muss. Auf der Seite von WooCommerce ist dafür ein entsprechendes Plugin für den CSV-Import nötig.
+Kornkraft (KK) stellt monatlich(?) eine Preisliste als Textdatei bereit (z.B. KK-Preisliste 2017-01.bnn), die in die Ladensoftware importiert werden muss. Auf der Seite von WooCommerce ist dafür ein entsprechendes Plugin für den CSV-Import nötig.
 
 Die KK-Preisliste liegt im Zeichensatz Westeuropa DOS/OS2-850/International vor und ist im Format CSV angelegt. Als Trenner zwischen den einzelnen Spalten innerhalb einer Zeile dient ein Semikolon.
 
@@ -34,5 +34,5 @@ Beispieleinträge aus der KK-Preisliste:
 Die CSV-Datei kann in LibreOffice importiert und bearbeitet werden. Dazu über "Datei > Öffnen…" die CSV-Datei auswählen. Bei den folgenden Einstellungen folgendes auswählen:
 * Zeichensatz: Westeuropa (DOS/OS2-850/International)
 * Ab Zeile: 2
-* Trennoptionen: getrennt, nur "Komma" auswählen
+* Trennoptionen: getrennt, nur "Semikolon" auswählen
 
