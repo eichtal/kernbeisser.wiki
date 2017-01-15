@@ -1,0 +1,3 @@
+# Konfiguration
+## Plugins
+### Adminimize
