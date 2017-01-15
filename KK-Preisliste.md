@@ -9,17 +9,21 @@ Die KK-Preisliste liegt im Zeichensatz Westeuropa DOS/OS2-850/International vor 
 Die Bedeutung der einzelnen Spalten ist vermutlich wie folgt:
 
     Spalte:   Bedeutung:
-    1         Kornkraft-Artikelnr.
-    5         Barcode
-    7         Artikelname
-    11        Erzeuger
-    22        Gebindestring
-    23        Gebindegröße
-    24        Packungsmenge
-    27        Einzelpfand-Verweis (Kornkraft-Artikelnr. des Einzelpfandes)
-    27        Kistenpfand-Verweis
-    34        MWSt (1 entspricht 7%)
-    38        Netto-Einzelpreis
+     1 / A    Kornkraft-Artikelnr.
+     5 / E    Barcode
+     6 / F    Weiterer Barcode?
+     7 / G    Artikelname
+    11 / K    Erzeuger (SÖB, KK, DEH, GLM, DFL, ÖMA…)
+    13 / M    Herkunftsland
+    14 / N    Anbauverband/Ökosiegel/konventionell
+    22 / V    Gebindestring
+    23 / W    Gebindegröße
+    24 / X    Packungsmenge
+    27 / AA   Einzelpfand-Verweis (Kornkraft-Artikelnr. des Einzelpfandes)
+    27 / AA   Kistenpfand-Verweis (27 oder 28?)
+    34 / AH   MWSt (1 entspricht 7%)
+    36 / AJ   Bruttopreis/empfohlener Verkaufspreis
+    38 / AL   Netto-Einzelpreis
 
 Beispieleinträge aus der KK-Preisliste:
 
