@@ -36,7 +36,7 @@ Wordpress kann per Paketmanager installiert werden. Um die aktuellste Version zu
 
 Es werden noch die zusätzlichen Pakete php-gd und libssh2-php(?) benötigt: `apt install php-gd libssh2-php`.
 
-Schließlich die Konfigurationsdatei für Wordpress anlegen: `cp wp-config-sample.php wp-config.php`. Die Datei öffnen und dort die Datenbank eintragen:
+Schließlich die Konfigurationsdatei für Wordpress anlegen: `sudo cp wp-config-sample.php wp-config.php`. Die Datei öffnen und dort die Datenbank eintragen:
 
      // ** MySQL settings - You can get this info from your web host ** //
      /** The name of the database for WordPress */
