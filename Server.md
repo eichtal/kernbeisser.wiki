@@ -51,3 +51,22 @@ Schließlich die Konfigurationsdatei für Wordpress anlegen: `sudo cp wp-config-
 Und das Wordpress-Verzeichnis dem Webserver überschreiben:`chown -R www-data:www-data /var/www/wordpress`
 
 Weitere Konfiguration siehe [[Wordpress]]
+
+## VirtualBox
+
+Wenn der Server in einer virtuellen Maschine unter VirtualBox läuft, kann ein Netzwerkadapter eingerichtet werden, sodass man den Webshop aus dem Browser des Host-Systems nutzen kann. Parallel dazu hat die VM Zugriff auf das Internet, um von dort z.B. Plugins für Wordpress zu laden:
+
+1. In VirtualBox unter `Datei > Einstellungen > Netzwerk` im Reiter "Host-only Netzwerk" einen Adapter hinzufügen durch Klicken auf das Plus am rechten Rand. Standardeinstellungen übernehmen, DHCP-Server sollte aktiviert sein.
+2. Die virtuelle Maschine mit dem Server auswählen und unter `Ändern > Netzwerk` zwei Netzwerk-Adapter einrichten, Adapter 1 ist ein "Host-only Adapter" (unter Name den entsprechenden Adapter wählen (standardmäßig "vboxnet0")), Adapter 2 ist angeschlossen an "NAT".
+3. Im Server innerhalb der virtuellen Maschine die Adapter entsprechend in `/etc/network/interfaces` eintragen.
+
+Dazu die folgenden Zeilen ergänzen bzw. ändern:
+
+    # NAT
+    auto eth0
+    iface eth0 inet dhcp
+    # Host only
+    auto eth1
+    iface eth1 inet dhcp
+
+Im Host-Rechner sollte bei `ifconfig` ein entsprechender Adapter "vboxnet0" auftauchen, standardmäßig unter der Adresse 192.168.56.1. In der VM zeigt ifconfig entsprechend einen Adapter unter dem Namen "eth0", standardmäßig unter der Adresse 192.168.56.101. Unter dieser Adresse kann der Webshop dann im Browser im Host-Rechner aufgerufen werden.
