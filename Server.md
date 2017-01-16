@@ -4,6 +4,11 @@ Diese Dokumentation beschreibt die Einrichtung eines *Testservers* für das Lade
 
 ## Apache
 
+1. Bei Bedarf installieren, inklusive Pakete für PHP und MySQL: `apt-get -y install libapache2-mod-php5 php5-mysql`
+2. Im Konfigurationsverzeichnis von Apache2 `cd /etc/apache2/sites-enabled` die Datei 000-default.conf editieren `sudo nano 000-default.conf` und dort den Pfad für den DocumentRoot anpassen: `DocumentRoot  /var/www/wordpress`.
+3. Apache2 neustarten: `sudo /etc/init.d/apache2 restart`.
+
+
 ### Pretty Permalinks aktivieren
 
 1. Apache Rewrite Module aktivieren: `sudo a2enmod rewrite`, siehe ausführlich das [Ubuntu-Wiki](https://wiki.ubuntuusers.de/Apache/mod_rewrite/)
