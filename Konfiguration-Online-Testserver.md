@@ -12,6 +12,9 @@ Erläuterungen hierzu unter https://codex.wordpress.org/Editing_wp-config.php
 Die Konfigurationsdatei ist im Ordner Testserver/Uberspace-Testserver/Wordpress hinterlegt.
 
 # Nutzung
+## Nutzer
+Der Admin-Nutzer ist bei Stefan hinterlegt.
+
 ## Backup anlegen
 Vor Änderungen am Testserver ist immer ein Backup anzulegen. Hierfür liegt im Verzeichnis ~/wp_backup ein Skript `wpbackup.sh`. Dieser legt einen Datenbank-Dump an und kopiert diesen in das Wordpressverzeichnis. Anschließend wird das komplette Wordpress-Verzeichnis in ein Archiv kopiert, gepackt und im Order ~/wp_backup hinterlegt. Das Skript erwartet ein Kürzel oder Stichwort als Eingabe. Dieses wird dann im Dateinamen des Archivs integriert. Hier sollte ein Wort gewählt werden, was das angelegte Backup kurz charakterisiert: `./wpbackup.sh erstinstallation`. Nach Abschluss der Arbeiten ist auf gleichem Wege ebenfalls ein Backup anzulegen. Bei wichtigen Änderungen ist das Backup dann zusätzlich hier im Repository einzuchecken. Der Backup-Skript liegt im Ordner Testserver/Uberspace-Testserver.
 
