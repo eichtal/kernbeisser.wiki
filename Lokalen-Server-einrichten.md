@@ -2,6 +2,8 @@
 
 Diese Dokumentation beschreibt die Einrichtung eines *Testservers* für das Ladenprogramm auf der Basis von Ubuntu Server 16.10. Das Installationsmedium für den Server selbst gibt es bei [Ubuntu](https://www.ubuntu.com/download/server). Während der Installation kann auf Wunsch automatisch ein LAMP-Server installiert werden.
 
+Ein fertiges Image für VirtualBox kann hier herunterladen werden: tbd Siehe hierzu die Konfigurationshinweise zu VirtualBox weiter unten auf dieser Seite.
+
 ## Apache
 
 1. Bei Bedarf installieren, inklusive Pakete für PHP und MySQL: `apt-get -y install libapache2-mod-php5 php5-mysql`
