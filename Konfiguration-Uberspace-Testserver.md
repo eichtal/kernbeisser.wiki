@@ -9,7 +9,7 @@ Davon abweichend sind in der Konfigurationdatei von Wordpress (wp-config.php) fo
 * Zugriff und Login nur über SSL
 Erläuterungen hierzu unter https://codex.wordpress.org/Editing_wp-config.php
 
-Die Konfigurationsdatei ist im Ordner Testserver/Uberspace-Testserver/Wordpress hinterlegt.
+Die Konfigurationsdatei ist im Ordner Testserver/Uberspace-Testserver hinterlegt.
 
 # Nutzung
 ## Nutzer
