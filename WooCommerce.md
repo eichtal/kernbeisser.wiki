@@ -5,7 +5,7 @@
 
 ## Nützliche Plugins für WooCommerce
 * [[User Wallet Credit System]]: Ermöglicht ein Guthabenkonto für die NutzerInnen
-* Woocommerce CSV Import
+* Woocommerce CSV Importer
 * WooCommerce Germanized
 * WooCommerce PDF Invoices
 * Woocommerce Pfand (von Nerdissimo)
