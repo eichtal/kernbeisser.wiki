@@ -1,4 +1,4 @@
-Herzlich-Willkommen im Kernbeisser-Wiki für die Entwicklung des neuen Ladenprogramms! Wir brauchen Deine Unterstützung, um das neue Ladenprogramm an den Start zu bringen – egal ob bei Recherche, Konzeption, Softwaretests oder Programmierung. Alle können [[Mitmachen]]!
+Herzlich-Willkommen im Kernbeisser-Wiki für die Entwicklung des neuen Ladenprogramms 😃 **Wir brauchen Deine Unterstützung,** um das neue Ladenprogramm an den Start zu bringen – egal ob bei Recherche, Konzeption, Softwaretests oder Programmierung. Alle können [[Mitmachen]]! 😼 
 
 ## Warum ein Webshop?
 
