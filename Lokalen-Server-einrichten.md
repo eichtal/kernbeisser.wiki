@@ -63,10 +63,11 @@ Wenn der Server in einer virtuellen Maschine unter VirtualBox läuft, kann ein N
 
 Dazu die folgenden Zeilen ergänzen bzw. ändern:
 
-    # NAT
+    # Host-only
     auto eth0
     iface eth0 inet dhcp
-    # Host only
+
+    # NAT
     auto eth1
     iface eth1 inet dhcp
 
