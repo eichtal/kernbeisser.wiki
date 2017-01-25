@@ -31,10 +31,9 @@ Ein fertiges Image für VirtualBox kann hier herunterladen werden: tbd Siehe hie
 
 Wordpress kann per Paketmanager installiert werden. Um die aktuellste Version zu nutzen, muss diese manuell installiert werden:
 
-    sudo mkdir -p /var/www
     cd /var/www
     sudo wget https://de.wordpress.org/latest-de_DE.tar.gz
-    tar xvfz latest-de_DE.tar.gz
+    tar -xvzf latest-de_DE.tar.gz
 
 Es werden noch die zusätzlichen Pakete php-gd und libssh2-php(?) benötigt: `apt install php-gd libssh2-php`.
 
