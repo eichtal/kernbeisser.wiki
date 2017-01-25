@@ -6,7 +6,7 @@ Ein fertiges Image für VirtualBox kann hier herunterladen werden: tbd Siehe hie
 
 ## Apache
 
-1. Bei Bedarf installieren, inklusive Pakete für PHP und MySQL: `apt-get -y install libapache2-mod-php5 php5-mysql`
+1. Bei Bedarf installieren, inklusive Pakete für PHP und MySQL: `apt-get -y install libapache2-mod php-mysql` (Apache2 wird ggf. automatisch mitinstalliert).
 2. Im Konfigurationsverzeichnis von Apache2 `cd /etc/apache2/sites-enabled` die Datei 000-default.conf editieren `sudo nano 000-default.conf` und dort den Pfad für den DocumentRoot anpassen: `DocumentRoot  /var/www/wordpress`.
 3. Apache2 neustarten: `sudo /etc/init.d/apache2 restart`.
 
