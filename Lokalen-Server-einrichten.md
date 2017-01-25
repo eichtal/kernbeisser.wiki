@@ -63,12 +63,12 @@ Wenn der Server in einer virtuellen Maschine unter VirtualBox läuft, kann ein N
 
 Dazu die folgenden Zeilen ergänzen bzw. ändern:
 
-    # Host-only
-    auto eth0
-    iface eth0 inet dhcp
+    # The primary network interface
+    auto enp0s3
+    iface enp0s3 inet dhcp
 
-    # NAT
-    auto eth1
-    iface eth1 inet dhcp
+    # The secondary network interface
+    auto enp0s8
+    iface enp0s8 inet dhcp
 
-Im Host-Rechner sollte bei `ifconfig` ein entsprechender Adapter "vboxnet0" auftauchen, standardmäßig unter der Adresse 192.168.56.1. In der VM zeigt ifconfig entsprechend einen Adapter unter dem Namen "eth0", standardmäßig unter der Adresse 192.168.56.101. Unter dieser Adresse kann der Webshop dann im Browser im Host-Rechner aufgerufen werden.
+Im Host-Rechner sollte bei `ifconfig` ein entsprechender Adapter "vboxnet0" auftauchen, standardmäßig unter der Adresse 192.168.56.1. In der VM zeigt ifconfig entsprechend einen Adapter unter dem Namen "enp0s3", standardmäßig unter der Adresse 192.168.56.101. Unter dieser Adresse kann der Webshop dann im Browser im Host-Rechner aufgerufen werden.
