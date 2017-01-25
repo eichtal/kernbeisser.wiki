@@ -71,4 +71,4 @@ Dazu die folgenden Zeilen ergänzen bzw. ändern:
     auto enp0s8
     iface enp0s8 inet dhcp
 
-Im Host-Rechner sollte bei `ifconfig` ein entsprechender Adapter "vboxnet0" auftauchen, standardmäßig unter der Adresse 192.168.56.1. In der VM zeigt ifconfig entsprechend einen Adapter unter dem Namen "enp0s3", standardmäßig unter der Adresse 192.168.56.101. Unter dieser Adresse kann der Webshop dann im Browser im Host-Rechner aufgerufen werden.
+Im Host-Rechner sollte bei `ifconfig` ein entsprechender Adapter "vboxnet0" auftauchen, standardmäßig unter der Adresse 192.168.56.1. In der VM zeigt ifconfig entsprechend einen Adapter unter dem Namen "enp0s3", standardmäßig unter der Adresse 192.168.56.101. Unter dieser Adresse kann der Webshop dann im Browser im Host-Rechner aufgerufen werden. Sollte die Netzwerkverbindung zwischen Host und VM zwischendrin unerwartet nicht mehr funktionieren, hilft es oftmals den Host komplett neuzustarten.
