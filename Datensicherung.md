@@ -1,0 +1,12 @@
+# Daten revisionssicher speichern
+
+z.B. mit OpenArchive: http://www.openarchive.net/start
+https://www.bitfarm-archiv.com/
+
+MySQL Archive Storage Engine? https://en.wikipedia.org/wiki/MySQL_Archive
+
+MariaDB und Audit Plugin? https://mariadb.com/kb/en/mariadb/about-the-mariadb-audit-plugin/
+
+
+# GoBD
+Ausführliche Darstellung anhand der Software OderSprinter: http://www.ordersprinter.de/rechtliches.php
