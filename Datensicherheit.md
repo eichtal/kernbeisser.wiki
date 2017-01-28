@@ -13,3 +13,12 @@ Historie aller DB-Änderungen mitschreiben: http://stackoverflow.com/questions/1
 
 # GoBD
 Ausführliche Darstellung anhand der Software OderSprinter: http://www.ordersprinter.de/rechtliches.php
+
+## Nötige Änderungen in WooCommerce
+- Funktion zum nachträglichen Bearbeiten von Bestellungen deaktivieren
+- Funktion zum Löschen von Bestellungen deaktivieren
+- neue Funktion zur Rückgabe von Artikeln
+- neue Funktion zur Mitprotokollierung der Guthabeneinzahlungen
+- Erzeugung von Z-Bericht und weiteren Protokollen/Bons
+- Mitprotokollierung der Änderung von Stammdaten (Artikelpreise, Anlegen/Löschen von Kundenkonten)
+- ...?
