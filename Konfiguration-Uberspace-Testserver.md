@@ -2,6 +2,8 @@ Bei dem Hosting-Anbieter [Uberspace](https://uberspace.de/) ist ein Testserver e
 
 Der User bei Uberspace heißt "kbtest". Der Server ist unter der Adresse https://kbtest.aldebaran.uberspace.de/wordpress/ zu erreichen. Die Einrichtung erfolgt grundsätzlich wie hier beschrieben https://wiki.uberspace.de/cool:wordpress
 
+Zugriff auf die Datenbank per Weboberfläche ist über Adminer möglich: https://adminer.aldebaran.uberspace.de/
+
 Davon abweichend sind in der Konfigurationdatei von Wordpress (wp-config.php) folgende Änderungen vorgenommen:
 * Datenbanktabellenpräfix: wp_kbtest1_
 * Wordpress-Debug-Modus: true
