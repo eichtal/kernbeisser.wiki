@@ -33,8 +33,9 @@ Beispieleinträge aus der KK-Preisliste:
     61390;A;20160219;;4019886000239;;Handspülmittel Lemon;;;;SOD;;D;WP;;9999;1500;12;61;;1;6 x 0,5 l;6;0,5 l;1;N;;;;3,5;;;;2;;2,39;;1,4;J;;;;;;;;;;;;;;;;;;;;;;W;;;;;l;2
     600804;A;20150504;;4021457613571;;basis Feuchtigkeitscreme;;;;LAV;;D;NK;;291;1400;12;60;;1;1 x 50 ml;1;50 ml;1;N;;;;0,071;;;;2;;7,99;;4,41;N;;;;;;;;;;;;;;;;;;;;;;W;;;;;100 ml;2
 
-Die alte Ladensoftware importiert nur die Spalten 1 Kornkraft-Artikelnr., 5 Barcode, 7 Artikelname, 11 Erzeuger, 22 Gebindestring, 23 Gebindegröße, 24 Packungsmenge, 27 Einzelpfand-Verweis, 27(?) Kistenpfand-Verweis, 34 Mehrwertsteuer, 
-38 Netto-Einzelpreis
+Die alte Ladensoftware importiert nur die Spalten 1 Kornkraft-Artikelnr., 5 Barcode, 7 Artikelname, 11 Erzeuger, 22 Gebindestring, 23 Gebindegröße, 24 Packungsmenge, 27 Einzelpfand-Verweis, 27(?) Kistenpfand-Verweis, 34 Mehrwertsteuer, 38 Netto-Einzelpreis
+
+Der Grundpreisfaktor dient dazu aus der Gebindegröße und dem Verkaufspreis den Grundpreis (also Preis je 100g, je kg).
 
 ## Import in LibreOffice Calc
 
