@@ -17,7 +17,7 @@ Wenn der Server in einer virtuellen Maschine (VM) unter VirtualBox läuft, kann 
 
 4. Im Host-Rechner sollte bei `ifconfig` ein entsprechender Adapter "vboxnet0" auftauchen, standardmäßig unter der Adresse 192.168.56.1. In der VM zeigt ifconfig entsprechend ein Netzwerkinterface unter dem Namen "enp0s3", standardmäßig unter der Adresse 192.168.56.101. Unter dieser Adresse kann der Webshop dann im Browser im Host-Rechner aufgerufen werden. Per Ping sollte sowohl vom Host-Rechner aus die VM erreichbar sein, als auch umgekehrt aus der VM der Host-Rechner unter der IP-Adresse von vboxnet0.
 
-5. Jetzt muss im Testserver noch das zweite Netwerinterface eingerichtet werden, was dann die Verbindung zum Internet wieder herstellt. Dazu im Testserver den Befehl `ifconfig -a` eingeben, um den Namen des zweiten Interfaces zu sehen (standardmäßig "enp0s8"). Anschließend eine Konfigurationsdatei für netplan anlegen mittels `sudo nano /etc/netplan/10-virtualbox.yaml` und wie folgt eintragen:
+5. Jetzt muss im Testserver noch das zweite Netwerinterface eingerichtet werden, was dann die Verbindung zum Internet wieder herstellt. Dazu im Testserver den Befehl `ifconfig -a` eingeben, um den Namen des zweiten Interfaces zu sehen (standardmäßig "enp0s8"). Anschließend eine Konfigurationsdatei für [netplan](https://netplan.io/) anlegen mittels `sudo nano /etc/netplan/10-virtualbox.yaml` und wie folgt eintragen:
 
 ```
 network:
