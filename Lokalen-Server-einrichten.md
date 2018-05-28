@@ -34,6 +34,31 @@ Die Einrückungen je Stufe müssen dabei immer genau zwei Leerzeichen sein. Ansc
 
 Sollte die Netzwerkverbindung zwischen Host und VM zwischendrin unerwartet nicht mehr funktionieren, hilft es oftmals den Host komplett neuzustarten.
 
+## Virtuelle Maschine per Kommandozeile einrichten
+
+1. Virtuelle Maschine anlegen: `VBoxManage createvm --name "WooCommerce" --ostype Linux_64 --register`
+2. Virtuelle Maschine einrichten: `VBoxManage modifyvm "WooCommerce" --memory 1024 --acpi on --boot1 dvd --nic1 hostonly --nic2 nat`
+3. Virtuelle Festplatte anlegen: `VBoxManage createhd --filename "WooCommerce.vdi" --size 10000`
+4. IDE-Controller anlegen: `VBoxManage storagectl "WooCommerce" --name "IDE Controller"
+      --add ide --controller PIIX4`
+5. Festplatte der VM zuordnen: `VBoxManage storageattach "WooCommerce" --storagectl "IDE Controller"
+      --port 0 --device 0 --type hdd --medium "WooCommerce.vdi"`
+6. Installationsmedium einlegen: `VBoxManage storageattach "WooCommerce" --storagectl "IDE Controller"
+      --port 0 --device 1 --type dvddrive --medium /full/path/to/iso.iso`
+7. Virtuelle Maschine starten: `VBoxHeadless --startvm "WooCommerce"`
+
+## Weitere Grundkonfiguration am Server vornehmen
+### Zugriff per SSH einrichten
+1. SSH-Server per tasksel installieren: `sudo tasksel install openssh-server`
+2. Anschließend kann man sich in einem Termin im Host-System (hier im Beispiel auch Linux) per `ssh kernbeisser@192.168.56.101` im Testserver einloggen.
+
+Der Zugriff per SSH ist insbesondere interessant, weil man die virtuelle Maschine auch "headless" starten kann.
+
+### Headless-Modus nutzen
+In der Kommandozeile des Hosts den Befehl 'VBoxManage startvm "VM name" --type headless' eingeben. Anschließend kann man sich per SSH in der VM einloggen, ohne das nebenbei ein eigenes Fenster laufen muss.
+
+
+
 ## LAMP-Server installieren
 
 Am einfachsten geht die Installation der nötigen Komponenten als [LAMP-Server](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) über [Tasksel](https://wiki.ubuntuusers.de/tasksel/).
