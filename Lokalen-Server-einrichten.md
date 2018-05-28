@@ -118,14 +118,8 @@ Weitere Konfiguration siehe [[Wordpress]]
 
 ### Apache konfigurieren
 
-1. Neuen virtuellen Host in Apache für Wordpress anlegen. Hierzu einfach die bestehende Konfigurationsdatei kopieren: `sudo cp /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/wordpress.conf`
-2. Die kopierte Konfigurationsdatei öffnen und die folgende Zeile anpassen:
-```
-DocumentRoot  /var/www/wordpress
-```
-3. Die neue Webseite in Apache aktivieren: `sudo a2ensite wordpress.conf`.
-4. Apache neustarten: `sudo systemctl reload apache2`.
-
+1. Für den Testserver einfach den bereits angelegte virtuellen Host auf das Wordpress-Verzeichnis umleiten. Im Konfigurationsverzeichnis von Apache2 `cd /etc/apache2/sites-enabled` die Datei 000-default.conf editieren `sudo nano 000-default.conf` und dort den Pfad für den DocumentRoot anpassen: `DocumentRoot  /var/www/wordpress`.
+2. Apache neustarten: `sudo systemctl reload apache2`.
 
 #### Pretty Permalinks aktivieren
 
@@ -136,6 +130,27 @@ DocumentRoot  /var/www/wordpress
 
 
 ## Wordpress konfigurieren
+1. Die URL http://192.168.56.101/index.php aufrufen und dort die entsprechenden Werte von der MySQL-Konfiguration eintragen und auf der folgenden Seite die Installation starten:
 
+| Feld           | Eingabe      |
+| :------------- |:------------ |
+| Datenbankname  | wordpress    |
+| Benutzername   | kernbeisser  |
+| Passwort       | kbb71        |
+| Datenbank-Host | localhost    |
+| Tabellenpräfix | wp_          |
 
+2. Anschließend die Grundinformationen der Webseite eintragen:
 
+| Feld                | Eingabe        |
+| :-------------      |:------------   |
+| Titel der Website   | Kassensoftware |
+| Benutzername        | kernbeisser    |
+| Passwort            | kbb71          |
+| Passwort bestätigen | AKTIVIEREN     |
+| Deine E-Mail-Adresse| kassensoftware@eichtal.net  |
+| Sichtbarkeit für Suchmaschinen | AKTIVIEREN       |
+
+Die E-Mail-Adresse muss für den eigenen Testserver durch eine individuelle Adresse ausgetauscht werden. Ansonsten landen die Nachrichten bei Stefan ;-) Bei Download der fertigen virtuellen Maschine, diese Einstellung daher auch entsprechend ändern.
+
+3. Auf "Wordpress installieren" klicken. Anschließend kann man sich bei Wordpress mit den gewählten Zugangsdaten anmelden. Das Grundsystem ist damit installiert.
