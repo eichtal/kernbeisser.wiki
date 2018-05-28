@@ -166,4 +166,4 @@ Die E-Mail-Adresse muss für den eigenen Testserver durch eine individuelle Adre
 2. Nach dem Stichwort "WooCommerce" suchen und beim entsprechenden Plugin auf "Jetzt installieren" klicken (aber noch nicht aktivieren).
 
 # Nächste Schritte
-Das Grundsystem ist damit installiert. Das Image zum herunterladen spiegelt den hier dokumentierten Stand wieder. Als nächstes geht es darum [[WooCommerce]] zu konfigurieren.
+Das Grundsystem ist damit installiert. Das Image zum herunterladen spiegelt den hier dokumentierten Stand wieder. Als nächstes geht es darum [[Wordpress]] und die zugehörigen Plugins weiter zu konfigurieren.
