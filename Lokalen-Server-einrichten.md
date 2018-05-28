@@ -34,7 +34,9 @@ Die Einrückungen je Stufe müssen dabei immer genau zwei Leerzeichen sein. Ansc
 
 Sollte die Netzwerkverbindung zwischen Host und VM zwischendrin unerwartet nicht mehr funktionieren, hilft es oftmals den Host komplett neuzustarten.
 
-## Virtuelle Maschine per Kommandozeile einrichten (nur kurz getestet)
+## Virtuelle Maschine per Kommandozeile einrichten
+
+Bisher nur kurz angetestet. Könnte ggf. mal nützlich werden, falls man die Erzeugung von Testservern automatisieren möchte.
 
 1. Virtuelle Maschine anlegen: `VBoxManage createvm --name "WooCommerce" --ostype Linux_64 --register`
 2. Netzwerkadapter anlegen: `vboxmanage hostonlyif create`
