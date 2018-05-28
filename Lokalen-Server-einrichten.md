@@ -97,24 +97,7 @@ cd /var/www
 sudo wget https://de.wordpress.org/latest-de_DE.tar.gz
 sudo tar -xvzf latest-de_DE.tar.gz
 ```
-
 Anschließend noch die Rechte an den Dateien auf den Webserver übertragen: `sudo chown -R www-data:www-data /var/www/wordpress`
-
-Schließlich die Konfigurationsdatei für Wordpress anlegen: `sudo cp wp-config-sample.php wp-config.php`. Die Datei öffnen und dort die Datenbank eintragen:
-
-     // ** MySQL settings - You can get this info from your web host ** //
-     /** The name of the database for WordPress */
-     define('DB_NAME', 'wordpress');
-     
-     /** MySQL database username */
-     define('DB_USER', 'wordpress');
-     
-     /** MySQL database password */
-     define('DB_PASSWORD', 'mein_passwort');
-
-Und das Wordpress-Verzeichnis dem Webserver überschreiben:`chown -R www-data:www-data /var/www/wordpress`
-
-Weitere Konfiguration siehe [[Wordpress]]
 
 ### Apache konfigurieren
 
@@ -131,6 +114,22 @@ Weitere Konfiguration siehe [[Wordpress]]
 
 ## Wordpress konfigurieren
 ### Basisinstallation
+Die Konfigurationsdatei für Wordpress anlegen oder per Assistent anlegen lassen (siehe nächster Schritt).
+
+#### Manuelles Anlegen
+Bestehende Konfigurationsdatei kopieren: `sudo cp wp-config-sample.php wp-config.php`. Anschließend die Datei öffnen und dort die oben angelegte Datenbank eintragen:
+
+     // ** MySQL settings - You can get this info from your web host ** //
+     /** The name of the database for WordPress */
+     define('DB_NAME', 'wordpress');
+     
+     /** MySQL database username */
+     define('DB_USER', 'kernbeisser');
+     
+     /** MySQL database password */
+     define('DB_PASSWORD', 'kbb71');
+
+#### Installation mittels Web-Assistent
 1. Die URL http://192.168.56.101/index.php aufrufen und dort die entsprechenden Werte von der MySQL-Konfiguration eintragen und auf der folgenden Seite die Installation starten:
 
 | Feld           | Eingabe      |
