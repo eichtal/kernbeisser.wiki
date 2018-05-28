@@ -166,3 +166,20 @@ Die E-Mail-Adresse muss für den eigenen Testserver durch eine individuelle Adre
 
 # Nächste Schritte
 Das Grundsystem ist damit installiert. Das Image zum herunterladen spiegelt den hier dokumentierten Stand wieder. Als nächstes geht es darum [[Wordpress]] und die zugehörigen Plugins weiter zu konfigurieren.
+
+## Installierte Komponenten in der virtuellen Maschine
+
+| Software        | Version        | Paketname        |
+| :-------------  |:------------   |:------------     |
+| Ubuntu Server   | 18.04 LTS      |
+| Apache          |     |   |
+| MySQL           |           |      |
+| PHP             |      |     |
+| Wordpress       |     |     |
+| WooCommerce     |      |    |
+
+## Genutzte Version von VirtualBox
+
+| Software        | Version        | Paketname        |
+| :-------------  |:------------   |:------------     |
+| VirtualBox      | 5.2            | 5.2.12-122591~Ubuntu~xenial |
