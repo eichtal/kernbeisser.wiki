@@ -1,6 +1,6 @@
 # Installation
 
-Diese Dokumentation beschreibt die Einrichtung eines *Testservers* für das Ladenprogramm auf der Basis von Ubuntu Server 16.10. Das Installationsmedium für den Server selbst gibt es bei [Ubuntu](https://www.ubuntu.com/download/server). Während der Installation kann auf Wunsch automatisch ein LAMP-Server installiert werden.
+Diese Dokumentation beschreibt die Einrichtung eines *Testservers* für das Ladenprogramm auf der Basis von Ubuntu Server 18.04. Das Installationsmedium für den Server selbst gibt es bei [Ubuntu](https://www.ubuntu.com/download/server). Während der Installation kann auf Wunsch automatisch ein LAMP-Server installiert werden.
 
 Ein fertiges Image für VirtualBox kann hier herunterladen werden: https://www.dropbox.com/s/z8tclvg6wh6tlyx/WooCommerceTestserver.ova?dl=0
 Siehe hierzu die Konfigurationshinweise zu VirtualBox weiter unten auf dieser Seite. Der Administrator ist "kernbeisser" mit Passwort "kbb71". Das gilt für das Betriebssystem wie auch für Wordpress gleichermaßen.
