@@ -1,9 +1,18 @@
 # Installation
 
-Diese Dokumentation beschreibt die Einrichtung eines *Testservers* für das Ladenprogramm auf der Basis von Ubuntu Server 18.04. Das Installationsmedium für den Server selbst gibt es bei [Ubuntu](https://www.ubuntu.com/download/server). Während der Installation kann auf Wunsch automatisch ein LAMP-Server installiert werden.
+Diese Dokumentation beschreibt die Einrichtung eines *Testservers* für das Ladenprogramm auf der Basis von Ubuntu Server 18.04. Das Installationsmedium für den Server selbst gibt es bei [Ubuntu](https://www.ubuntu.com/download/server).
 
 Ein fertiges Image für VirtualBox kann hier herunterladen werden: ###tbd
 Siehe hierzu die Konfigurationshinweise zu VirtualBox weiter unten auf dieser Seite. Der Administrator ist "kernbeisser" mit Passwort "kbb71". Das gilt für das Betriebssystem wie auch für Wordpress gleichermaßen.
+
+## LAMP-Server installieren
+
+Am einfachsten geht die Installation der nötigen Komponenten über [Tasksel](https://wiki.ubuntuusers.de/tasksel/).
+
+1. Installation per `sudo sudo apt install tasksel`.
+2. Starten des Programms per `sudo tasksel`.
+3. Menüpunkt "LAMP Server" auswählen und mit "Ok" bestätigen.
+4. Alle nötigen Komponenten werden automatisch installiert.
 
 ## Apache
 
