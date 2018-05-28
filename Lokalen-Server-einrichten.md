@@ -63,7 +63,6 @@ Der Zugriff per SSH ist insbesondere interessant, weil man die virtuelle Maschin
 In der Kommandozeile des Hosts den Befehl `VBoxManage startvm "VM name" --type headless` eingeben. Anschließend kann man sich per SSH in der VM einloggen, ohne das nebenbei ein eigenes Fenster laufen muss.
 
 
-
 ## LAMP-Server installieren
 
 Am einfachsten geht die Installation der nötigen Komponenten als [LAMP-Server](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) über [Tasksel](https://wiki.ubuntuusers.de/tasksel/).
@@ -73,7 +72,7 @@ Am einfachsten geht die Installation der nötigen Komponenten als [LAMP-Server](
 3. Oder starten des Programms per `sudo tasksel` und Auswahl von "LAMP Server" in der Menüoberfläche. Nach Bestätigen mit "Ok" werden alle nötigen Komponenten automatisch installiert.
 
 ### Installation testen
-Überprüfen der einzelnen Dienste mittels `sudo service apache2 status` und `sudo service mysql status`. Sollte dabei eine Log-Datei geöffnet werden, schließt man diese mittels `:q`.
+Überprüfen der einzelnen Dienste mittels `sudo service apache2 status` und `sudo service mysql status`. Sollte dabei eine Log-Datei geöffnet werden, schließt man diese mittels `:q`. Die Apache-Testseite sollte aus dem Browser des Host-Systems erreichbar sein, indem man in der Adresszeile des Browsers die IP-Adresse des virtuellen Netzwerkadapters eingibt (hier standardmäßig 192.168.56.101).
 
 ### Zusätzliche PHP-Module installieren
 Zusätzliche PHP-Module installieren mittels `sudo apt install php-curl php-gd php-mbstring php-xml php-xmlrpc php-mysql`. Dies sind einige Standard-Module, die im Zusammenspiel mit Wordpress benötigt werden. Weitere kommen je nach genutzten Addons hinzu.
