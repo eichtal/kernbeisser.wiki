@@ -89,7 +89,7 @@ Zusätzliche PHP-Module installieren mittels `sudo apt install php-curl php-gd p
 4. Dann müssen noch die nötigen Berechtigungen gesetzt werden, für den Testserver einfach pauschal alle Berechtigungen für den Benutzer "kernbeisser" auf die Datenbank "wordpress": `grant all privileges on wordpress.* to kernbeisser@localhost;`.
 5. Abschließend den Cache leeren und den MySQL-Prompt verlassen: `flush privileges;` und `exit;`.
 
-### Wordpress downloadn
+### Wordpress downloaden
 Wordpress kann zwar per Paketmanager installiert werden, um die aktuellste Version zu nutzen, muss diese jedoch manuell heruntergeladen werden:
 
 ```
@@ -130,6 +130,7 @@ Weitere Konfiguration siehe [[Wordpress]]
 
 
 ## Wordpress konfigurieren
+### Basisinstallation
 1. Die URL http://192.168.56.101/index.php aufrufen und dort die entsprechenden Werte von der MySQL-Konfiguration eintragen und auf der folgenden Seite die Installation starten:
 
 | Feld           | Eingabe      |
@@ -151,6 +152,18 @@ Weitere Konfiguration siehe [[Wordpress]]
 | Deine E-Mail-Adresse| kassensoftware@eichtal.net  |
 | Sichtbarkeit für Suchmaschinen | AKTIVIEREN       |
 
-Die E-Mail-Adresse muss für den eigenen Testserver durch eine individuelle Adresse ausgetauscht werden. Ansonsten landen die Nachrichten bei Stefan ;-) Bei Download der fertigen virtuellen Maschine, diese Einstellung daher auch entsprechend ändern.
+Die E-Mail-Adresse muss für den eigenen Testserver durch eine individuelle Adresse ausgetauscht werden. Ansonsten landen die Nachrichten bei Stefan ;-) Bei Download der fertigen virtuellen Maschine, diese Einstellung daher auch entsprechend ändern unter "Einstellungen > Allgemein > E-Mail-Adresse".
 
-3. Auf "Wordpress installieren" klicken. Anschließend kann man sich bei Wordpress mit den gewählten Zugangsdaten anmelden. Das Grundsystem ist damit installiert.
+3. Auf "Wordpress installieren" klicken. Anschließend kann man sich bei Wordpress mit den gewählten Zugangsdaten anmelden. 
+
+### Weitere Einstellungen
+* Auf der Seite "Plugins" die standardmäßig mitgelieferten Plugins ("Hello Dolly" und "Akismet") löschen.
+* Unter "Einstellungen > Allgemein" den Untertitel auf "Testserver" ändern.
+* Ggf. unter "Einstellungen > Allgemein > E-Mail-Adresse" eine eigene Admin-E-Mail eintragen.
+
+### WooCommerce installieren
+1. Auf die Seite "Plugins > installieren" wechseln.
+2. Nach dem Stichwort "WooCommerce" suchen und beim entsprechenden Plugin auf "Jetzt installieren" klicken (aber noch nicht aktivieren).
+
+# Nächste Schritte
+Das Grundsystem ist damit installiert. Das Image zum herunterladen spiegelt den hier dokumentierten Stand wieder. Als nächstes geht es darum [[WooCommerce]] zu konfigurieren.
