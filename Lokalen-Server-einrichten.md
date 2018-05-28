@@ -76,7 +76,7 @@ Am einfachsten geht die Installation der nötigen Komponenten als [LAMP-Server](
 Überprüfen der einzelnen Dienste mittels `sudo service apache2 status` und `sudo service mysql status`. Sollte dabei eine Log-Datei geöffnet werden, schließt man diese mittels `:q`.
 
 ### Zusätzliche PHP-Module installieren
-Zusätzliche PHP-Module installieren mittels `sudo apt install php-curl php-gd php-mbstring php-xml php-xmlrpc php-mysql`. Dies sind einige Standard-Module, die im Zusammenspiel mit Wordpress benötigt werden. weitere kommen je nach genutzten Addons hinzu.
+Zusätzliche PHP-Module installieren mittels `sudo apt install php-curl php-gd php-mbstring php-xml php-xmlrpc php-mysql`. Dies sind einige Standard-Module, die im Zusammenspiel mit Wordpress benötigt werden. Weitere kommen je nach genutzten Addons hinzu.
 
 ## Apache
 
