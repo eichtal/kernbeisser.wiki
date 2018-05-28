@@ -1,9 +1,36 @@
 # Installation
 
-Diese Dokumentation beschreibt die Einrichtung eines *Testservers* für das Ladenprogramm auf der Basis von Ubuntu Server 18.04. Das Installationsmedium für den Server selbst gibt es bei [Ubuntu](https://www.ubuntu.com/download/server).
+Diese Dokumentation beschreibt die Einrichtung eines *Testservers* für das Ladenprogramm auf der Basis von Ubuntu Server 18.04 (Linux) unter [VirtualBox](https://de.wikipedia.org/wiki/VirtualBox). Ein fertiges Image für VirtualBox kann hier herunterladen werden: ###tbd Unbedingt hierzu die Konfigurationshinweise zu VirtualBox weiter unten auf dieser Seite lesen. Der Administrator ist der Nutzer "kernbeisser" mit Passwort "kbb71". Das gilt für das Betriebssystem wie auch für Wordpress und MySQL gleichermaßen.
 
-Ein fertiges Image für VirtualBox kann hier herunterladen werden: ###tbd
-Siehe hierzu die Konfigurationshinweise zu VirtualBox weiter unten auf dieser Seite. Der Administrator ist "kernbeisser" mit Passwort "kbb71". Das gilt für das Betriebssystem wie auch für Wordpress gleichermaßen.
+## Virtuelle Maschine anlegen und Betriebssystem installieren
+Zunächst auf dem jeweiligen Rechner [VirtualBox herunterladen](https://www.virtualbox.org/wiki/Downloads) und installieren. Wenn gewünscht, können auch das Extensionpack und Gasterweiterungen für VirtualBox installiert werden. Diese machen die Arbeit mit der virtuellen Maschine etwas bequemer. Anschließend das Installationsmedium für den Server bei [Ubuntu herunterladen](https://www.ubuntu.com/download/server). In VirtualBox eine neue virtuelle Maschine anlegen, als Betriebssystem "Linux 64Bit" auswählen und ansonsten die Standardwerte übernehmen. Als Installationsmedium die heruntergeladene Iso-Datei von Ubuntu angeben. Bei der Serverinstallation können die Standardwerte übernommen werden.
+
+## Virtuellen Netzwerkadapter einrichten
+
+Wenn der Server in einer virtuellen Maschine (VM) unter VirtualBox läuft, kann ein Netzwerkadapter eingerichtet werden, sodass man den Webshop aus dem Browser des Host-Systems heraus nutzen kann. Parallel dazu hat die VM Zugriff auf das Internet, um von dort z.B. Plugins für Wordpress zu laden (siehe ausführlich im [Handbuch von VirtualBox](https://www.virtualbox.org/manual/ch06.html)). Dazu müssen zwei Netzwerkadapter eingerichtet werden, einer für den Zugriff des Testservers aufs Internet, und einen für den Kontakt zum Host:
+
+1. Auf dem Testserver mittels `sudo apt install net-tools` einige hilfreiche Programme zur Netzwerkanalyse installieren. Beim Aufruf von `ifconfig`sollte ein Netzwerkadapter "enp0s3" und die lokale Schleife "lo" angezeigt werden.
+
+2. Die virtuelle Maschine herunterfahren. Hierfür im Testserver einfach `sudo shutdown -h now` eingeben und mit Enter bestätigen.
+
+3. In VirtualBox die virtuelle Maschine mit dem Testserver auswählen und unter "Ändern > Netzwerk" zwei Netzwerk-Adapter einrichten, Adapter 1 ist ein "Host-only Adapter" mit dem Host-only-Netzwerkadapter (standardmäßig "vboxnet0"), Adapter 2 ist angeschlossen an "NAT". Alle sonstigen Einstellungen einfach übernehmen und Testserver neu starten. Die verfügbaren Host-only-Netzwerkadapter können in VirtualBox in der Hauptanwendung im Menü "Datei/Host-only Netzwerk-Manager" eingesehen werden.
+
+4. Im Host-Rechner sollte bei `ifconfig` ein entsprechender Adapter "vboxnet0" auftauchen, standardmäßig unter der Adresse 192.168.56.1. In der VM zeigt ifconfig entsprechend ein Netzwerkinterface unter dem Namen "enp0s3", standardmäßig unter der Adresse 192.168.56.101. Unter dieser Adresse kann der Webshop dann im Browser im Host-Rechner aufgerufen werden. Per Ping sollte sowohl vom Host-Rechner aus die VM erreichbar sein, als auch umgekehrt aus der VM der Host-Rechner unter der IP-Adresse von vboxnet0.
+
+5. Jetzt muss im Testserver noch das zweite Netwerinterface eingerichtet werden, was dann die Verbindung zum Internet wieder herstellt. Dazu im Testserver den Befehl `ifconfig -a` eingeben, um den Namen des zweiten Interfaces zu sehen (standardmäßig "enp0s8"). Anschließend eine Konfigurationsdatei für netplan anlegen mittels `sudo nano /etc/netplan/10-virtualbox.yaml` und wie folgt eintragen:
+
+network:
+  version: 2
+    renderer: networkd
+    ethernets:
+      enp3s0:
+        dhcp4: true
+      enp0s8:
+        dhcp4: true
+
+Die Einrückungen je Stufe müssen dabei immer genau zwei Leerzeichen sein. Anschließend den Syntax der Konfigurationsdatei mittels `sudo netplan try` überprüfen und im Erfolgsfall mit `sudo netplan apply` akzeptieren. Jetzt sollten nach Eingabe von `ifconfig` beide Netzwerkadapter angezeigt werden. Die VM sollte sowohl eine Verbindung ins Internet aufbauen können als auch vom Host-Rechner aus erreicht werden können.
+
+Sollte die Netzwerkverbindung zwischen Host und VM zwischendrin unerwartet nicht mehr funktionieren, hilft es oftmals den Host komplett neuzustarten.
 
 ## LAMP-Server installieren
 
@@ -16,7 +43,7 @@ Am einfachsten geht die Installation der nötigen Komponenten als [LAMP-Server](
 ### Installation testen
 Überprüfen der einzelnen Dienste mittels `sudo service apache2 status` und `sudo service mysql status`. Sollte dabei eine Log-Datei geöffnet werden, schließt man diese mittels `:q`.
 
-### Zusätzliche PHP-Module
+### Zusätzliche PHP-Module installieren
 Zusätzliche PHP-Module installieren mittels `sudo apt install php-curl php-gd php-mbstring php-xml php-xmlrpc php-mysql`. Dies sind einige Standard-Module, die im Zusammenspiel mit Wordpress benötigt werden. weitere kommen je nach genutzten Addons hinzu.
 
 ## Apache
@@ -66,22 +93,3 @@ Und das Wordpress-Verzeichnis dem Webserver überschreiben:`chown -R www-data:ww
 
 Weitere Konfiguration siehe [[Wordpress]]
 
-## VirtualBox
-
-Wenn der Server in einer virtuellen Maschine unter VirtualBox läuft, kann ein Netzwerkadapter eingerichtet werden, sodass man den Webshop aus dem Browser des Host-Systems nutzen kann. Parallel dazu hat die VM Zugriff auf das Internet, um von dort z.B. Plugins für Wordpress zu laden:
-
-1. In VirtualBox unter `Datei > Einstellungen > Netzwerk` im Reiter "Host-only Netzwerk" einen Adapter hinzufügen durch Klicken auf das Plus am rechten Rand. Standardeinstellungen übernehmen, DHCP-Server sollte aktiviert sein.
-2. Die virtuelle Maschine mit dem Server auswählen und unter `Ändern > Netzwerk` zwei Netzwerk-Adapter einrichten, Adapter 1 ist ein "Host-only Adapter" (unter Name den entsprechenden Adapter wählen (standardmäßig "vboxnet0")), Adapter 2 ist angeschlossen an "NAT".
-3. Im Server innerhalb der virtuellen Maschine die Adapter entsprechend in `/etc/network/interfaces` eintragen.
-
-Dazu die folgenden Zeilen ergänzen bzw. ändern:
-
-    # The primary network interface
-    auto enp0s3
-    iface enp0s3 inet dhcp
-
-    # The secondary network interface
-    auto enp0s8
-    iface enp0s8 inet dhcp
-
-Im Host-Rechner sollte bei `ifconfig` ein entsprechender Adapter "vboxnet0" auftauchen, standardmäßig unter der Adresse 192.168.56.1. In der VM zeigt ifconfig entsprechend einen Adapter unter dem Namen "enp0s3", standardmäßig unter der Adresse 192.168.56.101. Unter dieser Adresse kann der Webshop dann im Browser im Host-Rechner aufgerufen werden. Sollte die Netzwerkverbindung zwischen Host und VM zwischendrin unerwartet nicht mehr funktionieren, hilft es oftmals den Host komplett neuzustarten.
