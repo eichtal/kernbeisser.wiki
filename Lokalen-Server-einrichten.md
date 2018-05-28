@@ -57,10 +57,10 @@ siehe ausführlich das [VirtualBox Handbuch](https://www.virtualbox.org/manual/c
 1. SSH-Server per tasksel installieren: `sudo tasksel install openssh-server`
 2. Anschließend kann man sich in einem Termin im Host-System (hier im Beispiel auch Linux) per `ssh kernbeisser@192.168.56.101` im Testserver einloggen.
 
-Der Zugriff per SSH ist insbesondere interessant, weil man die virtuelle Maschine auch "headless" starten kann.
+Der Zugriff per SSH ist insbesondere interessant, weil man die virtuelle Maschine auch "headless" starten kann (siehe nächster Abschnitt).
 
 ### Headless-Modus nutzen
-In der Kommandozeile des Hosts den Befehl 'VBoxManage startvm "VM name" --type headless' eingeben. Anschließend kann man sich per SSH in der VM einloggen, ohne das nebenbei ein eigenes Fenster laufen muss.
+In der Kommandozeile des Hosts den Befehl `VBoxManage startvm "VM name" --type headless` eingeben. Anschließend kann man sich per SSH in der VM einloggen, ohne das nebenbei ein eigenes Fenster laufen muss.
 
 
 
