@@ -72,7 +72,7 @@ Am einfachsten geht die Installation der nötigen Komponenten als [LAMP-Server](
 3. Oder starten des Programms per `sudo tasksel` und Auswahl von "LAMP Server" in der Menüoberfläche. Nach Bestätigen mit "Ok" werden alle nötigen Komponenten automatisch installiert.
 
 ### Installation testen
-Überprüfen der einzelnen Dienste mittels `sudo service apache2 status` und `sudo service mysql status`. Sollte dabei eine Log-Datei geöffnet werden, schließt man diese mittels `:q`. Die Apache-Testseite sollte aus dem Browser des Host-Systems erreichbar sein, indem man in der Adresszeile des Browsers die IP-Adresse des virtuellen Netzwerkadapters eingibt (hier standardmäßig 192.168.56.101). Die Installation von PHP kann mittels `php -version` geprüft werden. Um das Zusammenspiel von PHP und Apache zu testen, kann eine kleine Testdatei angelegt werden. Dazu mit folgendem Befehl einen Texteditor aufrufen `sudo nano /var/www/html/info.php` und dort die folgenden Zeilen hereinkopieren:
+Überprüfen der einzelnen Dienste mittels `sudo service apache2 status` und `sudo service mysql status`. Sollte dabei eine Log-Datei geöffnet werden, schließt man diese mittels `:q`. Die Apache-Testseite sollte aus dem Browser des Host-Systems erreichbar sein, indem man in der Adresszeile des Browsers die IP-Adresse des virtuellen Netzwerkadapters eingibt (hier standardmäßig http://192.168.56.101). Die Installation von PHP kann mittels `php -version` geprüft werden. Um das Zusammenspiel von PHP und Apache zu testen, kann eine kleine Testdatei angelegt werden. Dazu mit folgendem Befehl einen Texteditor aufrufen `sudo nano /var/www/html/info.php` und dort die folgenden Zeilen hereinkopieren:
 ```php
 <?php
 phpinfo();
@@ -89,8 +89,8 @@ Zusätzliche PHP-Module installieren mittels `sudo apt install php-curl php-gd p
 4. Dann müssen noch die nötigen Berechtigungen gesetzt werden, für den Testserver einfach pauschal alle Berechtigungen für den Benutzer "kernbeisser" auf die Datenbank "wordpress": `grant all privileges on wordpress.* to kernbeisser@localhost;`.
 5. Abschließend den Cache leeren und den MySQL-Prompt verlassen: `flush privileges;` und `exit;`.
 
-### Wordpress installieren
-Wordpress kann per Paketmanager installiert werden. Um die aktuellste Version zu nutzen, muss diese manuell installiert werden:
+### Wordpress downloadn
+Wordpress kann zwar per Paketmanager installiert werden, um die aktuellste Version zu nutzen, muss diese jedoch manuell heruntergeladen werden:
 
 ```
 cd /var/www
@@ -117,28 +117,25 @@ Und das Wordpress-Verzeichnis dem Webserver überschreiben:`chown -R www-data:ww
 Weitere Konfiguration siehe [[Wordpress]]
 
 ### Apache konfigurieren
-tdb
 
-## Wordpress installieren
-tdb
-
-# Alte Doku (work in progress)
-## Apache
-
-1. Bei Bedarf installieren, inklusive Pakete für PHP und MySQL: `apt-get -y install libapache2-mod php-mysql` (Apache2 wird ggf. automatisch mitinstalliert).
-2. Im Konfigurationsverzeichnis von Apache2 `cd /etc/apache2/sites-enabled` die Datei 000-default.conf editieren `sudo nano 000-default.conf` und dort den Pfad für den DocumentRoot anpassen: `DocumentRoot  /var/www/wordpress`.
-3. Apache2 neustarten: `sudo /etc/init.d/apache2 restart`.
+1. Neuen virtuellen Host in Apache für Wordpress anlegen. Hierzu einfach die bestehende Konfigurationsdatei kopieren: `sudo cp /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/wordpress.conf`
+2. Die kopierte Konfigurationsdatei öffnen und die folgende Zeile anpassen:
+```
+DocumentRoot  /var/www/wordpress
+```
+3. Die neue Webseite in Apache aktivieren: `sudo a2ensite wordpress.conf`.
+4. Apache neustarten: `sudo systemctl reload apache2`.
 
 
-### Pretty Permalinks aktivieren
+#### Pretty Permalinks aktivieren
 
 1. Apache Rewrite Module aktivieren: `sudo a2enmod rewrite`, siehe ausführlich das [Ubuntu-Wiki](https://wiki.ubuntuusers.de/Apache/mod_rewrite/)
 2. AllowOverride directive in der apache2.conf setzen, mittels `sudo nano /etc/apache2/apache2.conf` im Abschnitt `<Directory /var/www/>` die Direktive `AllowOverride All` setzen.
-3. Sicherstellen, dass die Zugriffsrechte für die Datei `/var/www/wordpress/.htaccess` korrekt gesetzt sind. Anzeige mittels `ls -la`, Besitzer sollte `www-data` sein.
-4. Server neustarten mittels `sudo /etc/init.d/apache2 restart`
+3. Sicherstellen, dass die Zugriffsrechte für die Datei `/var/www/wordpress/.htaccess` korrekt gesetzt sind. Anzeige mittels `ls -la`, Besitzer sollte `www-data` sein. Ggf. leere Datei neu anlegen, falls sie noch nicht existiert.
+4. Server neustarten mittels `sudo systemctl reload apache2`.
 
 
-## Wordpress
+## Wordpress konfigurieren
 
 
 
