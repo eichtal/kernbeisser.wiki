@@ -72,17 +72,49 @@ Am einfachsten geht die Installation der nötigen Komponenten als [LAMP-Server](
 3. Oder starten des Programms per `sudo tasksel` und Auswahl von "LAMP Server" in der Menüoberfläche. Nach Bestätigen mit "Ok" werden alle nötigen Komponenten automatisch installiert.
 
 ### Installation testen
-Überprüfen der einzelnen Dienste mittels `sudo service apache2 status` und `sudo service mysql status`. Sollte dabei eine Log-Datei geöffnet werden, schließt man diese mittels `:q`. Die Apache-Testseite sollte aus dem Browser des Host-Systems erreichbar sein, indem man in der Adresszeile des Browsers die IP-Adresse des virtuellen Netzwerkadapters eingibt (hier standardmäßig 192.168.56.101).
+Überprüfen der einzelnen Dienste mittels `sudo service apache2 status` und `sudo service mysql status`. Sollte dabei eine Log-Datei geöffnet werden, schließt man diese mittels `:q`. Die Apache-Testseite sollte aus dem Browser des Host-Systems erreichbar sein, indem man in der Adresszeile des Browsers die IP-Adresse des virtuellen Netzwerkadapters eingibt (hier standardmäßig 192.168.56.101). Die Installation von PHP kann mittels `php -version` geprüft werden. Um das Zusammenspiel von PHP und Apache zu testen, kann eine kleine Testdatei angelegt werden. Dazu mit folgendem Befehl einen Texteditor aufrufen `sudo nano /var/www/html/info.php` und dort die folgenden Zeilen hereinkopieren:
+```php
+<?php
+phpinfo();
+```
+Dann im Browser des Hostsystems per Adresszeile "http://192.168.56.101/info.php" die Datei aufrufen. Es sollte eine Info-Seite zur PHP-Installation erscheinen.
 
 ## Server für Wordpress vorbereiten
 ### Zusätzliche PHP-Module installieren
-Zusätzliche PHP-Module installieren mittels `sudo apt install php-curl php-gd php-mbstring php-xml php-xmlrpc php-mysql`. Dies sind einige Standard-Module, die im Zusammenspiel mit Wordpress benötigt werden. Weitere kommen je nach genutzten Addons hinzu.
+Zusätzliche PHP-Module installieren mittels `sudo apt install php-curl php-gd php-mbstring php-xml php-xmlrpc php-mysql libapache2-mod-php`. Dies sind einige Standard-Module, die im Zusammenspiel mit Wordpress benötigt werden, ggf. sind einzelne davon auch durch tasksel bereits installiert worden. Weitere kommen je nach genutzten Addons später hinzu.
 
 ### Datenbank anlegen
 1. Datenbank für Wordpress anlegen. Dazu einloggen `sudo mysql -u root -p`, die Abfrage nach Admin-Kennwort für sudo entsprechend ausfüllen und die Abfrage nach dem Userpasswort für MySQL leer lassen. In der MySQL-Konsole eine neue Datenbank mit Namen "wordpress" anlegen: `create database wordpress;` Das Semikolon am Ende jedes Befehls nicht vergessen.
 2. Anschließend Datenbanknutzer für Wordpress einrichten: `create user kernbeisser@localhost identified by 'kbb71';`.
 4. Dann müssen noch die nötigen Berechtigungen gesetzt werden, für den Testserver einfach pauschal alle Berechtigungen für den Benutzer "kernbeisser" auf die Datenbank "wordpress": `grant all privileges on wordpress.* to kernbeisser@localhost;`.
 5. Abschließend den Cache leeren und den MySQL-Prompt verlassen: `flush privileges;` und `exit;`.
+
+### Wordpress installieren
+Wordpress kann per Paketmanager installiert werden. Um die aktuellste Version zu nutzen, muss diese manuell installiert werden:
+
+```
+cd /var/www
+sudo wget https://de.wordpress.org/latest-de_DE.tar.gz
+sudo tar -xvzf latest-de_DE.tar.gz
+```
+
+Anschließend noch die Rechte an den Dateien auf den Webserver übertragen: `sudo chown -R www-data:www-data /var/www/wordpress`
+
+Schließlich die Konfigurationsdatei für Wordpress anlegen: `sudo cp wp-config-sample.php wp-config.php`. Die Datei öffnen und dort die Datenbank eintragen:
+
+     // ** MySQL settings - You can get this info from your web host ** //
+     /** The name of the database for WordPress */
+     define('DB_NAME', 'wordpress');
+     
+     /** MySQL database username */
+     define('DB_USER', 'wordpress');
+     
+     /** MySQL database password */
+     define('DB_PASSWORD', 'mein_passwort');
+
+Und das Wordpress-Verzeichnis dem Webserver überschreiben:`chown -R www-data:www-data /var/www/wordpress`
+
+Weitere Konfiguration siehe [[Wordpress]]
 
 ### Apache konfigurieren
 tdb
@@ -108,27 +140,5 @@ tdb
 
 ## Wordpress
 
-Wordpress kann per Paketmanager installiert werden. Um die aktuellste Version zu nutzen, muss diese manuell installiert werden:
 
-    cd /var/www
-    sudo wget https://de.wordpress.org/latest-de_DE.tar.gz
-    tar -xvzf latest-de_DE.tar.gz
-
-Es werden noch die zusätzlichen Pakete php-gd und libssh2-php(?) benötigt: `apt install php-gd libssh2-php`.
-
-Schließlich die Konfigurationsdatei für Wordpress anlegen: `sudo cp wp-config-sample.php wp-config.php`. Die Datei öffnen und dort die Datenbank eintragen:
-
-     // ** MySQL settings - You can get this info from your web host ** //
-     /** The name of the database for WordPress */
-     define('DB_NAME', 'wordpress');
-     
-     /** MySQL database username */
-     define('DB_USER', 'wordpress');
-     
-     /** MySQL database password */
-     define('DB_PASSWORD', 'mein_passwort');
-
-Und das Wordpress-Verzeichnis dem Webserver überschreiben:`chown -R www-data:www-data /var/www/wordpress`
-
-Weitere Konfiguration siehe [[Wordpress]]
 
