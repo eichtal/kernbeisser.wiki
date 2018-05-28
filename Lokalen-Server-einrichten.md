@@ -34,18 +34,19 @@ Die Einrückungen je Stufe müssen dabei immer genau zwei Leerzeichen sein. Ansc
 
 Sollte die Netzwerkverbindung zwischen Host und VM zwischendrin unerwartet nicht mehr funktionieren, hilft es oftmals den Host komplett neuzustarten.
 
-## Virtuelle Maschine per Kommandozeile einrichten
+## Virtuelle Maschine per Kommandozeile einrichten (nur kurz getestet)
 
 1. Virtuelle Maschine anlegen: `VBoxManage createvm --name "WooCommerce" --ostype Linux_64 --register`
-2. Virtuelle Maschine einrichten: `VBoxManage modifyvm "WooCommerce" --memory 1024 --acpi on --boot1 dvd --nic1 hostonly --nic2 nat`
-3. Virtuelle Festplatte anlegen: `VBoxManage createhd --filename "WooCommerce.vdi" --size 10000`
-4. IDE-Controller anlegen: `VBoxManage storagectl "WooCommerce" --name "IDE Controller"
+2. Netzwerkadapter anlegen: `vboxmanage hostonlyif create`
+3. Virtuelle Maschine einrichten: `VBoxManage modifyvm "WooCommerce" --memory 1024 --acpi on --boot1 dvd --nic1 hostonly --nic2 nat`
+4. Virtuelle Festplatte anlegen: `VBoxManage createhd --filename "WooCommerce.vdi" --size 10000`
+5. IDE-Controller anlegen: `VBoxManage storagectl "WooCommerce" --name "IDE Controller"
       --add ide --controller PIIX4`
-5. Festplatte der VM zuordnen: `VBoxManage storageattach "WooCommerce" --storagectl "IDE Controller"
+6. Festplatte der VM zuordnen: `VBoxManage storageattach "WooCommerce" --storagectl "IDE Controller"
       --port 0 --device 0 --type hdd --medium "WooCommerce.vdi"`
-6. Installationsmedium einlegen: `VBoxManage storageattach "WooCommerce" --storagectl "IDE Controller"
+7. Installationsmedium einlegen: `VBoxManage storageattach "WooCommerce" --storagectl "IDE Controller"
       --port 0 --device 1 --type dvddrive --medium /full/path/to/iso.iso`
-7. Virtuelle Maschine starten: `VBoxHeadless --startvm "WooCommerce"`
+8. Virtuelle Maschine starten: `VBoxHeadless --startvm "WooCommerce"`
 
 ## Weitere Grundkonfiguration am Server vornehmen
 ### Zugriff per SSH einrichten
