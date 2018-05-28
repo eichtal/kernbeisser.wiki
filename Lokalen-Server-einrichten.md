@@ -14,7 +14,10 @@ Am einfachsten geht die Installation der nötigen Komponenten als [LAMP-Server](
 3. Oder starten des Programms per `sudo tasksel` und Auswahl von "LAMP Server" in der Menüoberfläche. Nach Bestätigen mit "Ok" werden alle nötigen Komponenten automatisch installiert.
 
 ### Installation testen
-Überprüfen der einzelnen Dienste mittels `sudo service apache2 status` und sudo service mysql status`. Sollte dabei eine Log-Datei geöffnet werden, schließt man diese mittels `:q`.
+Überprüfen der einzelnen Dienste mittels `sudo service apache2 status` und `sudo service mysql status`. Sollte dabei eine Log-Datei geöffnet werden, schließt man diese mittels `:q`.
+
+### Zusätzliche PHP-Module
+Zusätzliche PHP-Module installieren mittels `sudo apt install php-curl php-gd php-mbstring php-xml php-xmlrpc php-mysql`.
 
 ## Apache
 
@@ -36,10 +39,6 @@ Am einfachsten geht die Installation der nötigen Komponenten als [LAMP-Server](
 3. Anschließend Datenbanknutzer für Wordpress einrichten: `create user wordpress@localhost identified by 'mein_passwort';`.
 4. Dann müssen noch die nötigen Berechtigungen gesetzt werden, für den Testserver einfach pauschal alle Berechtigungen für den Benutzer "wordpress" auf die Datenbank "wordpress": `grant all privileges on wordpress.* to wordpress@localhost;`.
 5. Abschließend den Cache leeren und den MySQL-Prompt verlassen: `flush privileges;` und `exit`.
-
-## PHP
-
-Zusätzliche PHP-Module installieren mittels `sudo apt install php-curl php-gd php-mbstring php-xml php-xmlrpc`.
 
 ## Wordpress
 
