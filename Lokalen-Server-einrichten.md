@@ -13,6 +13,9 @@ Am einfachsten geht die Installation der nötigen Komponenten als [LAMP-Server](
 2. Installation des LAMP-Servers mit dem Befehl `sudo tasksel install lamp-server`
 3. Oder starten des Programms per `sudo tasksel` und Auswahl von "LAMP Server" in der Menüoberfläche. Nach Bestätigen mit "Ok" werden alle nötigen Komponenten automatisch installiert.
 
+### Installation testen
+Überprüfen der einzelnen Dienste mittels `sudo service apache2 status` und sudo service mysql status`. Sollte dabei eine Log-Datei geöffnet werden, schließt man diese mittels `:q`.
+
 ## Apache
 
 1. Bei Bedarf installieren, inklusive Pakete für PHP und MySQL: `apt-get -y install libapache2-mod php-mysql` (Apache2 wird ggf. automatisch mitinstalliert).
