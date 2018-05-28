@@ -48,6 +48,8 @@ Sollte die Netzwerkverbindung zwischen Host und VM zwischendrin unerwartet nicht
       --port 0 --device 1 --type dvddrive --medium /full/path/to/iso.iso`
 8. Virtuelle Maschine starten: `VBoxHeadless --startvm "WooCommerce"`
 
+siehe ausführlich das [VirtualBox Handbuch](https://www.virtualbox.org/manual/ch07.html).
+
 ## Weitere Grundkonfiguration am Server vornehmen
 ### Zugriff per SSH einrichten
 1. SSH-Server per tasksel installieren: `sudo tasksel install openssh-server`
