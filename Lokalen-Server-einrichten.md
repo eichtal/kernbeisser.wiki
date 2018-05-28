@@ -185,4 +185,4 @@ Das Grundsystem ist damit installiert. Das Image zum herunterladen spiegelt den 
 | VirtualBox      | 5.2            | 5.2.12-122591-Ubuntu-xenial |
 
 ## Downloadlink der VM-Datei
-Downloadlink: https://www.dropbox.com/s/4fbeye1ul2zvg04/WooCommerceTestserver.zip?dl=0
+https://www.dropbox.com/s/4fbeye1ul2zvg04/WooCommerceTestserver.zip?dl=0
