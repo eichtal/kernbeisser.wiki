@@ -19,6 +19,7 @@ Wenn der Server in einer virtuellen Maschine (VM) unter VirtualBox läuft, kann 
 
 5. Jetzt muss im Testserver noch das zweite Netwerinterface eingerichtet werden, was dann die Verbindung zum Internet wieder herstellt. Dazu im Testserver den Befehl `ifconfig -a` eingeben, um den Namen des zweiten Interfaces zu sehen (standardmäßig "enp0s8"). Anschließend eine Konfigurationsdatei für netplan anlegen mittels `sudo nano /etc/netplan/10-virtualbox.yaml` und wie folgt eintragen:
 
+```
 network:
   version: 2
     renderer: networkd
@@ -27,6 +28,7 @@ network:
         dhcp4: true
       enp0s8:
         dhcp4: true
+```
 
 Die Einrückungen je Stufe müssen dabei immer genau zwei Leerzeichen sein. Anschließend den Syntax der Konfigurationsdatei mittels `sudo netplan try` überprüfen und im Erfolgsfall mit `sudo netplan apply` akzeptieren. Jetzt sollten nach Eingabe von `ifconfig` beide Netzwerkadapter angezeigt werden. Die VM sollte sowohl eine Verbindung ins Internet aufbauen können als auch vom Host-Rechner aus erreicht werden können.
 
