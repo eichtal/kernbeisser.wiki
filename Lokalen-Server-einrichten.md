@@ -9,10 +9,9 @@ Siehe hierzu die Konfigurationshinweise zu VirtualBox weiter unten auf dieser Se
 
 Am einfachsten geht die Installation der nötigen Komponenten als [LAMP-Server](https://de.wikipedia.org/wiki/LAMP_(Softwarepaket)) über [Tasksel](https://wiki.ubuntuusers.de/tasksel/).
 
-1. Installation per `sudo sudo apt install tasksel`.
-2. Starten des Programms per `sudo tasksel`.
-3. Menüpunkt "LAMP Server" auswählen und mit "Ok" bestätigen.
-4. Alle nötigen Komponenten werden automatisch installiert.
+1. Installation von tasksel per `sudo sudo apt install tasksel`.
+2. Installation des LAMP-Servers mit dem Befehl `sudo tasksel install lamp-server`
+3. Oder starten des Programms per `sudo tasksel` und Auswahl von "LAMP Server" in der Menüoberfläche. Nach Bestätigen mit "Ok" werden alle nötigen Komponenten automatisch installiert.
 
 ## Apache
 
