@@ -39,6 +39,8 @@ Am einfachsten geht die Installation der nötigen Komponenten als [LAMP-Server](
 
 ## PHP
 
+Zusätzliche PHP-Module installieren mittels `sudo apt install php-curl php-gd php-mbstring php-xml php-xmlrpc`.
+
 ## Wordpress
 
 Wordpress kann per Paketmanager installiert werden. Um die aktuellste Version zu nutzen, muss diese manuell installiert werden:
