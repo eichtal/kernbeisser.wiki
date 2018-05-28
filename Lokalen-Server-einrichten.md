@@ -1,6 +1,6 @@
 # Installation
 
-Diese Dokumentation beschreibt die Einrichtung eines *Testservers* für das Ladenprogramm auf der Basis von Ubuntu Server 18.04 (Linux) unter [VirtualBox](https://de.wikipedia.org/wiki/VirtualBox). Ein fertiges Image für VirtualBox kann hier herunterladen werden: ###tbd Unbedingt hierzu die Konfigurationshinweise zu VirtualBox weiter unten auf dieser Seite lesen. Der Administrator ist der Nutzer "kernbeisser" mit Passwort "kbb71". Das gilt für das Betriebssystem wie auch für Wordpress und MySQL gleichermaßen.
+Diese Dokumentation beschreibt die Einrichtung eines *Testservers* für das Ladenprogramm auf der Basis von Ubuntu Server 18.04 (Linux) unter [VirtualBox](https://de.wikipedia.org/wiki/VirtualBox). Ein fertiges Image für VirtualBox kann [hier herunterladen werden](https://www.dropbox.com/s/4fbeye1ul2zvg04/WooCommerceTestserver.zip?dl=0). Unbedingt hierzu die Konfigurationshinweise zu VirtualBox weiter unten auf dieser Seite lesen. Der Administrator ist der Nutzer "kernbeisser" mit Passwort "kbb71". Das gilt für das Betriebssystem wie auch für Wordpress und MySQL gleichermaßen.
 
 ## Virtuelle Maschine anlegen und Betriebssystem installieren
 Zunächst auf dem jeweiligen Rechner [VirtualBox herunterladen](https://www.virtualbox.org/wiki/Downloads) und installieren. Wenn gewünscht, können auch das Extensionpack und Gasterweiterungen für VirtualBox installiert werden. Diese machen die Arbeit mit der virtuellen Maschine etwas bequemer. Anschließend das Installationsmedium für den Server bei [Ubuntu herunterladen](https://www.ubuntu.com/download/server). In VirtualBox eine neue virtuelle Maschine anlegen, als Betriebssystem "Linux 64Bit" auswählen und ansonsten die Standardwerte übernehmen. Als Installationsmedium die heruntergeladene Iso-Datei von Ubuntu angeben. Bei der Serverinstallation können die Standardwerte übernommen werden.
@@ -169,17 +169,20 @@ Das Grundsystem ist damit installiert. Das Image zum herunterladen spiegelt den 
 
 ## Installierte Komponenten in der virtuellen Maschine
 
-| Software        | Version        | Paketname        |
+| Software        | Version        | Paketnamen        |
 | :-------------  |:------------   |:------------     |
 | Ubuntu Server   | 18.04 LTS      |
-| Apache          |     |   |
-| MySQL           |           |      |
-| PHP             |      |     |
-| Wordpress       |     |     |
-| WooCommerce     |      |    |
+| Apache          | 2.4.29    | apache2, apache2-bin, apache2-data, apache2-utils   |
+| MySQL           | 5.7.22          | mysql-client-5.7, mysql-client-core-5.7, mysql-common, mysql-server     |
+| PHP             | 7.2.5            | libapache2-mod-php, php-common, php-curl, php-gd, php-mbstring, php-mysql, php-xml, php-xmlrpc    |
+| Wordpress       | 4.9.6          | manuelle Installation    |
+| WooCommerce     | 3.4     | Installation über Wordpress   |
 
 ## Genutzte Version von VirtualBox
 
 | Software        | Version        | Paketname        |
 | :-------------  |:------------   |:------------     |
-| VirtualBox      | 5.2            | 5.2.12-122591~Ubuntu~xenial |
+| VirtualBox      | 5.2            | 5.2.12-122591-Ubuntu-xenial |
+
+## Downloadlink der VM-Datei
+Downloadlink: https://www.dropbox.com/s/4fbeye1ul2zvg04/WooCommerceTestserver.zip?dl=0
