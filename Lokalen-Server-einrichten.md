@@ -79,7 +79,10 @@ Am einfachsten geht die Installation der nötigen Komponenten als [LAMP-Server](
 Zusätzliche PHP-Module installieren mittels `sudo apt install php-curl php-gd php-mbstring php-xml php-xmlrpc php-mysql`. Dies sind einige Standard-Module, die im Zusammenspiel mit Wordpress benötigt werden. Weitere kommen je nach genutzten Addons hinzu.
 
 ### Datenbank anlegen
-tbd
+1. Datenbank für Wordpress anlegen. Dazu einloggen `sudo mysql -u root -p`, die Abfrage nach Admin-Kennwort für sudo entsprechend ausfüllen und die Abfrage nach dem Userpasswort für MySQL leer lassen. In der MySQL-Konsole eine neue Datenbank mit Namen "wordpress" anlegen: `create database wordpress;` Das Semikolon am Ende jedes Befehls nicht vergessen.
+2. Anschließend Datenbanknutzer für Wordpress einrichten: `create user kernbeisser@localhost identified by 'kbb71';`.
+4. Dann müssen noch die nötigen Berechtigungen gesetzt werden, für den Testserver einfach pauschal alle Berechtigungen für den Benutzer "kernbeisser" auf die Datenbank "wordpress": `grant all privileges on wordpress.* to kernbeisser@localhost;`.
+5. Abschließend den Cache leeren und den MySQL-Prompt verlassen: `flush privileges;` und `exit;`.
 
 ### Apache konfigurieren
 tdb
@@ -102,12 +105,6 @@ tdb
 3. Sicherstellen, dass die Zugriffsrechte für die Datei `/var/www/wordpress/.htaccess` korrekt gesetzt sind. Anzeige mittels `ls -la`, Besitzer sollte `www-data` sein.
 4. Server neustarten mittels `sudo /etc/init.d/apache2 restart`
 
-## MySQL
-1. Bei Bedarf MySQL-Server installieren: `apt-get -y install mysql-server`
-2. Datenbank für Wordpress anlegen. Dazu einloggen `mysql -u root -p` und in der MySQL-Konsole eine neue Datenbank mit Namen "Wordpress" anlegen: `create database wordpress;` Das Semikolon nicht vergessen.
-3. Anschließend Datenbanknutzer für Wordpress einrichten: `create user wordpress@localhost identified by 'mein_passwort';`.
-4. Dann müssen noch die nötigen Berechtigungen gesetzt werden, für den Testserver einfach pauschal alle Berechtigungen für den Benutzer "wordpress" auf die Datenbank "wordpress": `grant all privileges on wordpress.* to wordpress@localhost;`.
-5. Abschließend den Cache leeren und den MySQL-Prompt verlassen: `flush privileges;` und `exit`.
 
 ## Wordpress
 
