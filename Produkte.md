@@ -5,7 +5,6 @@ Allgemein verkauft Kernbeißer Konsumgüter (private Verbraucher), insbesondere 
 | :-----  | :------      | :------- | :--------------------    |
 | abgegrenztes Produkt | Bezahlung nach Menge | Eine Packung Nudeln, ein Brot | Simple Product |
 | durchgängiges Produkt | Bezahlung nach Gewicht | 120g Linsen, 2kg Äpfel | nur mit Plugin |
-Mineralwasser | Abbildung in WooCommerce |
 | Gebinde | Preis je Gebindeeinheit | 1 Gebinde Müsli | Abbildung in WooCommerce |
 
 # Pfand
