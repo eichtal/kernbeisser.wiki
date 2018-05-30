@@ -24,3 +24,7 @@ SKU = Artikelnummer = Barcode?
 # Interessante Plugins
 https://rapidorderplugin.com
 https://www.nickv.codes/blog/creating-an-online-woocommerce-grocery-store/
+
+https://de.wordpress.org/plugins/woo-product-table/
+
+https://de.wordpress.org/plugins/quick-orders-for-woocommerce/
