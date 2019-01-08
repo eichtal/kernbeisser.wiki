@@ -24,7 +24,7 @@ network:
   version: 2
     renderer: networkd
     ethernets:
-      enp3s0:
+      enp0s3:
         dhcp4: true
       enp0s8:
         dhcp4: true
@@ -55,7 +55,7 @@ siehe ausführlich das [VirtualBox Handbuch](https://www.virtualbox.org/manual/c
 ## Weitere Grundkonfiguration am Server vornehmen
 ### Zugriff per SSH einrichten
 1. SSH-Server per tasksel installieren: `sudo tasksel install openssh-server`
-2. Anschließend kann man sich in einem Termin im Host-System (hier im Beispiel auch Linux) per `ssh kernbeisser@192.168.56.101` im Testserver einloggen.
+2. Anschließend kann man sich in einem Terminal im Host-System (hier im Beispiel auch Linux) per `ssh kernbeisser@192.168.56.101` im Testserver einloggen.
 
 Der Zugriff per SSH ist insbesondere interessant, weil man die virtuelle Maschine auch "headless" starten kann (siehe nächster Abschnitt).
 
