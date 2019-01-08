@@ -97,7 +97,7 @@ cd /var/www
 sudo wget https://de.wordpress.org/latest-de_DE.tar.gz
 sudo tar -xvzf latest-de_DE.tar.gz
 ```
-Anschließend noch die Rechte an den Dateien auf den Webserver übertragen: `sudo chown -R www-data:www-data /etc/var/www/wordpress`
+Anschließend noch die Rechte an den Dateien auf den Webserver übertragen: `sudo chown -R www-data:www-data /var/www/wordpress`
 
 ### Apache konfigurieren
 
