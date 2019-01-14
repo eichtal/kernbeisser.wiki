@@ -4,7 +4,7 @@
 
 <b>Ladendienstsession starten und beenden</b><br/>Als Ladendienst möchte ich eine Ladendienstsession unter meinem Namen und mit dem aktuellen Datum starten und beenden können , um den Nachweis zu haben, wer den Ladendienst durchgeführt hat<br/><em>Anmerkungen:</em><br/>Abbrechen auch nötig? Oder unerlaubt? Theoretisch ist Ladendienst auch anonym möglich, man könnte auf Papier festhalten, wer Ladendienst gemacht hat Ladendienstsession = Eine Menge von Einkäufen
 
-<b>Ladendienstsession weitere Personen</b><br/>Als Ladendienst möchte ich dieser Ladendienstsession einen zweiten (und dritten, usw.) Namen zuordnen können, um Nachweis für den Fall, dass 2 Mitglieder zusammen, 2 Mitglieder nacheinander oder ein PM mitgemacht hat<br/><em>Anmerkungen:</em><br/>Die Zuordnung von Namen zur Session sollte auch noch nachträglich möglich sein, z.B. ggf. nur am Ende oder jederzeit
+<b>Ladendienstsession weitere Personen</b><br/>Als Ladendienst möchte ich dieser Ladendienstsession einen zweiten (und dritten, usw.) Namen zuordnen können, um Nachweis für den Fall, dass 2 Mitglieder zusammen, 2 Mitglieder nacheinander oder ein PM mitgemacht hat<br/><em>Anmerkungen:</em><br/>Die Zuordnung von Namen zur Session sollte auch noch nachträglich möglich sein, z.B. ggf. nur am Ende oder jederzeit. Ist aber keine "Muss"-Anforderung. Die weiteren Personen können auch auf Papier dokumentiert sein, oder im Kalender, s. auch "Einkauf Terminkalender"
 
 <b>Anzeige Kassensoll</b><br/>Als Ladendienst möchte ich entweder beim Starten und Beenden der Session das Kassen-Soll automatisch angezeigt bekommen oder es aufrufen können, um Kassen-Ist und Kassen-Soll vergleichen zu können<br/><em>Anmerkungen:</em><br/>Kasse = der Geldbetrag, der in der Metallkasette ist Mindestens beim Starten und beim Beenden
 
@@ -41,6 +41,8 @@
 <b>Mitgliederliste Probemitglied erfassen</b><br/>Als Ladendienst möchte ich Mitgliederdaten anlegen können, um neue Problemitglieder aufnehmen zu können<br/><em>Anmerkungen:</em><br/>Theoretisch auch denkbar, dass Mitgliederdaten "geheimer/ geschützter" sind und nicht von jedem Ladendienst bearbeitet werden können wenn Einkauf auch ohne Zuordnung möglich ist …?
 
 <b>Mitgliederliste Datenänderung</b><br/>Als Ladendienst möchte ich Mitgliederdaten ändern können, um um z. B. Guthabeneinzahlungen von Mitgliedern erfassen zu können<br/><em>Anmerkungen:</em><br/>s. o. (Adressen, Telefon, Dienst, Soli, Guthaben)
+<br/>=> Vermischung mehrerer Use Cases: Guthaben muss über entspr. Plugin geregelt werden. Soli geht vermutlich z.B. über entsprechende Rollen und Booster Plugin „Price based on User Role“: https://booster.io/features/woocommerce-price-by-user-role/?utm_source=module_documentation&utm_medium=dashboard_link&utm_campaign=booster_documentation
+Adressen, Telefon, Dienst hat erstmal nix in der Kasse zu suchen, oder?
 
 <b>Mitgliederliste Auszahlung von Auslagen</b><br/>Als Ladendienst möchte ich Sonderzahlungen an ein Mitglied auszahlen oder dem Konto gutschreiben, um extern getätigte Einkäufe abrechnen zu können<br/><em>Anmerkungen:</em><br/>z. B. Druckerpatrone
 
@@ -62,7 +64,8 @@
 
 <b>Hinweis Kassenentnahme</b><br/>Als Ladendienst möchte ich einen Hinweis angezeigt bekommen, dass nicht unter 50 € aufs Konto eingezahlt werden sollen, um unnötige Kontogebühren zu sparen
 
-<b>Einkauf Terminkalender</b><br/>Als Ladendienst möchte ich einen Erinnerungshinweis erhalten für Jour-Fix und Ladendienste, um 
+<b>Einkauf Terminkalender</b><br/>Als Ladendienst möchte ich einen Erinnerungshinweis erhalten für Jour-Fix und Ladendienste, um einen vereinfachten Infofluss zu haben.
+<br/><em>Anmerkungen:</em><br/>Es gibt Kalender-Erweiterungen für Wordpress z.B.: https://www.templatemonster.com/de/blog/die-10-besten-kostenlosen-kalender-wordpress-plugins/
 
 <b>Einkauf Mengenplausi</b><br/>Als Ladendienst möchte ich dass eine Plausibilitätsprüfung bei den Mengeneingaben durchgeführt wird, um Fehler zu vermeiden<br/><em>Anmerkungen:</em><br/>hm …?
 
